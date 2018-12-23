@@ -11,7 +11,8 @@
 > * a global model (e.g., GFS or ECMWF) is able to provide better large scale weather patterns than a limited area model (e.g., high resolution WRF)
 > * the truth of atmosphere lies between the global model and limited area model
 > * there are no correlations among the fields to be blended
-> * a global model and a limited area model contains similar energies for the large scale patterns (e.g., where the wavenumber is bigger than a certain value)
+> * a global model and a limited area model contains similar amount of energies for the large scale patterns (e.g., where the wavenumber is bigger than a certain value)
+> * the imbalances among fields after the blending analysis can be solved by the model itself
 
 
 
