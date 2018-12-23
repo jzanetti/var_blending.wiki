@@ -16,4 +16,4 @@ The local destination of the global forecasts is `cur_hist_dir`, and the filenam
         cur_hist_dir, 'glb_l{}_d0{}.nc'.format(fcst_length, domain_id))
 
 #### download global model analysis
-Downloading global model analysis is similar to the process of downloading global forecasts. The difference between global forecasts and analysis is that, in a global analysis, `global_a[YYYMMDDHH]_v[YYYYMMDDHH].nc` has the same analysis and valid times. Moreover, the local filename for the global analysis has a fixed `forecast_length` as 0, e.g., `glb_l0_d0[domain_id].nc`
+Downloading global model analysis is similar to the process of downloading global forecasts. The difference between global forecasts and analysis is that, in a global analysis, `global_a[YYYMMDDHH]_v[YYYYMMDDHH].nc` has the same analysis and valid times. Moreover, the local filename for the global analysis has a fixed `forecast_length` as 0. For example, `glb_l0_d0[domain_id].nc`
