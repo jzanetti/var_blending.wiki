@@ -14,6 +14,14 @@
 > * a global model and a limited area model contains similar amount of energies for the large scale patterns (e.g., where the wavenumber is bigger than a certain value)
 > * the imbalances among fields after the blending analysis can be solved by the model itself
 
+--------------------------------------------------------------------------------------------
+
+**VAR_BLENDING** workflow examples
+
+--------------------------------------------------------------------------------------------
+
+[Step 1: preparing model errors](https://github.com/jzanetti/var_blending/wiki/Prepare-model-errors)
+
 
 
 
