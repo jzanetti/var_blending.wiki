@@ -4,7 +4,13 @@
 First we need to download (or copy over) the model inputs under certain formats in the working directory
 ### if download model inputs from AWS S3
 #### download global model forecasts
-global model forecasts are downloaded from `global_fcst_on_s3` in AWS S3, the filename must be in the format of `global_a[YYYMMDDHH]_v[YYYYMMDDHH].nc`, where `YYYYMMDDHH` represent either the analysis time or valid time. For example, the following codes are used to determine the location of global forecasts in S3
+global model forecasts are downloaded from `global_fcst_on_s3` in AWS S3, the filename must be in the format of `global_a[YYYMMDDHH]_v[YYYYMMDDHH].nc`, where `YYYYMMDDHH` represent either the analysis time or valid time. Making sure that the file structure in AWS S3 is similar as below:
+
+<img src="https://github.com/jzanetti/var_blending/blob/master/doc/blending_global.png" alt="alt text" class="center" width="350" height="200">
+
+For example, in the above screenshot, the filename `global_a2018100112_v2018100200.nc` means a 12h global forecasts initialized at 1200 UTC 01 Oct 2018 (valid at 0000 UTC 02 Oct 2018)
+
+The following codes are used to determine the location of global forecasts in S3
 
     cur_hist_glb_fcst_path_on_s3 = os.path.join(
         global_fcst_on_s3, 'global_a{}_v{}.nc'.format(cur_ana_datetime.strftime('%Y%m%d%H'), 
@@ -19,4 +25,19 @@ The local destination of the global forecasts is `cur_hist_dir`, and the filenam
 Downloading global model analysis is similar to the process of downloading global forecasts. The difference between global forecasts and analysis is that, in a global analysis, `global_a[YYYMMDDHH]_v[YYYYMMDDHH].nc` has the same analysis and valid times. Moreover, the local filename for the global analysis has a fixed `forecast_length` as 0. For example, `glb_l0_d0[domain_id].nc`
 
 #### download LAM forecasts
+LAM forecasts sit directly in the operational archive directory, and the filename follows regulation of the direct WRF output, e.g., `wrf_hourly_[model_name]_d0[domain_id]_{YYYY-MM-DD_HH:MM:SS}` where the date string at the end indicates the model valid time. The local filename is similar to the ones of global models, which is `lam_l[forecast_length]_d0[domain_id].nc` (e.g., lam_l12_d02.nc).
+The codes determine the source (on S3) and destination (local) are defined as:
 
+    cur_hist_lam_fcst_path_on_s3 = os.path.join(
+        lam_fcst_on_s3, lam_model_name,
+        cur_ana_datetime.strftime('%y'),
+        cur_ana_datetime.strftime('%m'), cur_ana_datetime.strftime('%d'),
+        cur_ana_datetime.strftime('%H'),
+        'wrf_hourly_{}_d0{}_{}'.format(
+             lam_model_name,
+             domain_id, 
+             cur_val_datetime.strftime('%Y-%m-%d_%H:00:00')))
+    cur_hist_lam_fcst_path_on_local = os.path.join(
+        cur_hist_dir, 'lam_l{}_d0{}.nc'.format(fcst_length, domain_id))
+  
+#### data structure under the local working directory
