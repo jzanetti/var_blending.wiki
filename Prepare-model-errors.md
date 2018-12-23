@@ -41,3 +41,4 @@ The codes determine the source (on S3) and destination (local) are defined as:
         cur_hist_dir, 'lam_l{}_d0{}.nc'.format(fcst_length, domain_id))
   
 #### data structure under the local working directory
+<img src="https://github.com/jzanetti/var_blending/blob/master/doc/data_structure.png" alt="alt text" class="center" width="650" height="250">
