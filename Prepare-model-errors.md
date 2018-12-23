@@ -2,7 +2,7 @@
 **VAR_BLENDING** is able to prepare the errors for both global and limited area models, and these errors are to be used in the cost function to determine the analyzed fields
 ## STEP 1.1: Download (or prepare) the model inputs
 First we need to download (or copy over) the model inputs under certain formats in the working directory
-### if we want to download model inputs from AWS S3
+### if download model inputs from AWS S3
 #### download global model forecasts
 global model forecasts are downloaded from `global_fcst_on_s3` in AWS S3, the filename must be in the format of `global_a[YYYMMDDHH]_v[YYYYMMDDHH].nc`, where `YYYYMMDDHH` represent either the analysis time or valid time. For example, the following codes are used to determine the location of global forecasts in S3
 
@@ -17,3 +17,6 @@ The local destination of the global forecasts is `cur_hist_dir`, and the filenam
 
 #### download global model analysis
 Downloading global model analysis is similar to the process of downloading global forecasts. The difference between global forecasts and analysis is that, in a global analysis, `global_a[YYYMMDDHH]_v[YYYYMMDDHH].nc` has the same analysis and valid times. Moreover, the local filename for the global analysis has a fixed `forecast_length` as 0. For example, `glb_l0_d0[domain_id].nc`
+
+#### download LAM forecasts
+
