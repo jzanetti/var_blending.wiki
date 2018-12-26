@@ -2,7 +2,7 @@
 **VAR_BLENDING** is able to prepare the errors for both global and limited area models, and these errors are to be used in the cost function to determine the analyzed fields
 ## STEP 1.1: Download (or prepare) the model inputs
 First we need to download (or copy over) the model inputs under certain formats in the working directory
-### if download model inputs from AWS S3
+### 1.1.1 if download model inputs from AWS S3
 #### download global model forecasts
 global model forecasts are downloaded from `global_fcst_on_s3` in AWS S3, the filename must be in the format of `global_a[YYYMMDDHH]_v[YYYYMMDDHH].nc`, where `YYYYMMDDHH` represent either the analysis time or valid time. Making sure that the file structure in AWS S3 is similar as below:
 
@@ -42,3 +42,56 @@ The codes determine the source (on S3) and destination (local) are defined as:
   
 #### data structure under the local working directory
 <img src="https://github.com/jzanetti/var_blending/blob/master/doc/data_structure.png" alt="alt text" class="center" width="650" height="250">
+
+### 1.1.2 if copy model inputs from somewhere else
+the local file structure must be shown as above, which has the valid time ('YYYYMMDDHH') as the upper directory name, and under this directory there are model data which are named as:
+* global model: `glb_l[lead_hour]_d0[domain_id].nc`
+* LAM model: `lam_l[lead_hour]_d0[domain_id].nc`
+
+### 1.1.3 check if all the required data are presented
+In order to estimate the model error, a full set of data (under the directory with the valid time as directory name) must include: global forecast data, global analysis data and LAM forecast data.
+The following codes are used to check the availability of full dataset:
+```
+def check_hist_data(args):
+    all_data_available = {}
+    start_val_datetime = args.start_datetime
+    end_val_datetime = args.end_datetime
+    cur_val_datetime = start_val_datetime
+    
+    while cur_val_datetime <= end_val_datetime:
+        all_data_available[cur_val_datetime.strftime('%Y%m%d%H')] = \
+            var_bld_err_processing.init_all_data_available(
+                int(args.forecast_length))
+
+        # check forecasts
+        for modeltype in MODELTYPES:
+            model_path = os.path.join(
+                    args.work_dir,  'hist_data', 
+                    cur_val_datetime.strftime('%Y%m%d%H'), 
+                    '{}_l{}_d0{}.nc'.format(
+                        modeltype, 
+                        int(args.forecast_length), 
+                        args.domain_id))
+
+            if not os.path.exists(model_path):
+                all_data_available[cur_val_datetime.strftime('%Y%m%d%H')][
+                    modeltype][int(args.forecast_length)] = False
+        
+        # check analysis
+        model_path = os.path.join(
+            args.work_dir, 'hist_data', 
+            cur_val_datetime.strftime('%Y%m%d%H'), 
+            'ana_l0_d0{}.nc'.format(args.domain_id))
+        if not os.path.exists(model_path):
+            all_data_available[
+                cur_val_datetime.strftime('%Y%m%d%H')]['ana'][0] = False
+
+        cur_val_datetime = cur_val_datetime + timedelta(
+            seconds=3600*int(args.analysis_interval))
+        
+    return all_data_available
+```
+The output `all_data_available` is a dict with nested key names as:
+* `valid_time => data_type => lead_hour`
+
+Where `valid time` has the format of `YYYYMMDDHH`, `data_type` can be either `ana` or `fcst`, and `lead_hour` is the lead hour for the data (e.g., if data_type is `ana`, `lead_hour` must be `0`). A `True` value will be returned if the full dataset is available
