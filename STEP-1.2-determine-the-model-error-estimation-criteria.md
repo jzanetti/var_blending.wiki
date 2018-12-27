@@ -50,7 +50,14 @@ Then we can have the ratios between total wet grid points (raining) and dry grid
     dry_points = numpy.nansum(mdbz < lowest_dbz_consider_dry)
     wet_ratio = wet_points/float(dry_points + wet_points)
 
-## 1.2.3 If the system does not have very strong large-scale forcing, and the system is mostly dry, we consider that the blending process can be continued:
+## 1.2.3 Determine if the blending can be continued 
+If the system:
+* does not have very strong large-scale forcing:
+    * threshold is `WET_CRITERIAS['max_allowed_large_scale_power']`
+* the system is mostly dry:
+    * threshold is `WET_CRITERIAS['max_allowed_wet_ratio']`
+
+we consider that the blending process can be continued:
 
     if large_scale_power_ratio < WET_CRITERIAS['max_allowed_large_scale_power'] and wet_ratio < WET_CRITERIAS['max_allowed_wet_ratio']:
         return True, large_scale_power_ratio, wet_ratio        
