@@ -1,1 +1,30 @@
-STEP 1.4 convert model data using FFT 
+After extracted global model (forecasts and LAM) and LAM model (forecasts), we convert the data from grid space to spectral space level by level:
+```
+for i in range(start_level, end_level):
+    cur_griddata_lvl = cur_griddata[i, :, :]
+    (cur_fft_coef_useful_lvl, cur_power_spectrum_useful_lvl, 
+     cur_freq_rows_useful_lvl, cur_freq_cols_useful_lvl) = run_fft(cur_griddata_lvl)
+```
+# 1.4.1 convert 2D grid data using 2D FFT:
+The 2D model grid data (at a certain level) is to be converted to a spectral space. For example, the following figure shows the temperature data at Level 0:
+
+<img src="https://github.com/jzanetti/var_blending/blob/master/doc/griddata.png" alt="alt text" class="center" width="450" height="350">
+
+`numpy.fft` class is used to convert grid data to spectral data as below:
+
+```
+    fft_coeff_all = numpy.fft.fft2(griddata)
+    fft_coeff_all = fftpack.fftshift(fft_coeff_all)
+```
+
+<img src="https://github.com/jzanetti/var_blending/blob/master/doc/fft_2d.png" alt="alt text" class="center" width="450" height="350">
+
+# 1.4.2 create the power from the grid data:
+We also create the FFT power using the method mentioned in:
+https://www.researchgate.net/post/How_to_find_Power_Spectral_Density_PSD_of_any_image:
+
+```
+power_spectrum_useful = abs(numpy.fft.fftshift(numpy.fft.fft2(griddata)))**2
+```
+
+<img src="https://github.com/jzanetti/var_blending/blob/master/doc/fft_power_2d.png" alt="alt text" class="center" width="450" height="350">
