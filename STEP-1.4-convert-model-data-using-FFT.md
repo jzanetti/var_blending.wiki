@@ -29,7 +29,7 @@ power_spectrum_useful = abs(numpy.fft.fftshift(numpy.fft.fft2(griddata)))**2
 
 <img src="https://github.com/jzanetti/var_blending/blob/master/doc/fft_power_2d.png" alt="alt text" class="center" width="450" height="350">
 
-# 1.4.3 return powers and FFT coeffs 
+# 1.4.3 return standard powers and FFT coeffs 
 The function would return the FFT coefficients and powers for global (fcst and analysis) and LAM (fcst):
 ```
     return (cur_fft_coef_useful, cur_power_spectrum_useful, 
@@ -46,3 +46,18 @@ The function would return the FFT coefficients and powers for global (fcst and a
      (e.g., cur_power_spectrum_useful['lam'][12][35])
 
 * cur_freq_rows_useful, cur_freq_cols_useful: FFT frequencies
+
+# 1.4.5 create the Welch power vertical profile from the grid data:
+Besides calculating the power using the standard method (in `1.4.2`), we also calculate the power vertical power with the Welch's method :
+```
+power_spectrum_welch = fft_process.obtain_power_spectrum_using_welch(
+    gridata[cur_val_datetime.strftime('%Y%m%d%H')], 
+    fcst_length, MODELTYPES,
+    total_model_levels, max_wavenumber)
+```
+power_spectrum_welch has the structure of: `model_type('lam/glb/lam') => forecast_lead_hour`, which is a list
+(e.g., power_spectrum_welch['lam'][12] = [1.1, 3.0, 7.5, 5.2, ..., 1.3])
+
+The following figure shows the Welch power vertical profile:
+
+<img src="https://github.com/jzanetti/var_blending/blob/master/doc/welch_power_profile.png" alt="alt text" class="center" width="400" height="450">
