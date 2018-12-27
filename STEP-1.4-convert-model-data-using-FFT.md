@@ -28,3 +28,21 @@ power_spectrum_useful = abs(numpy.fft.fftshift(numpy.fft.fft2(griddata)))**2
 ```
 
 <img src="https://github.com/jzanetti/var_blending/blob/master/doc/fft_power_2d.png" alt="alt text" class="center" width="450" height="350">
+
+# 1.4.3 return powers and FFT coeffs 
+The function would return the FFT coefficients and powers for global (fcst and analysis) and LAM (fcst):
+```
+    return (cur_fft_coef_useful, cur_power_spectrum_useful, 
+            cur_freq_rows_useful, cur_freq_cols_useful)
+```
+* cur_fft_coef_useful: FFT coefficients with the structure of:
+
+    `model_type('lam/glb/lam') => forecast_lead_hour => model_levels` 
+     (e.g., cur_fft_coef_useful['lam'][12][35])
+
+* cur_power_spectrum_useful: FFT powers with the structure of:
+
+    `model_type('lam/glb/lam') => forecast_lead_hour => model_levels` 
+     (e.g., cur_power_spectrum_useful['lam'][12][35])
+
+* cur_freq_rows_useful, cur_freq_cols_useful: FFT frequencies
