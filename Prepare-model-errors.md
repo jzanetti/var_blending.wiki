@@ -6,3 +6,5 @@
 [STEP 1.2 Determine the model error estimation criteria](https://github.com/jzanetti/var_blending/wiki/STEP-1.2-determine-the-model-error-estimation-criteria)
 
 [STEP 1.3 Extract the model data](https://github.com/jzanetti/var_blending/wiki/STEP-1.3-extract-the-model-data)
+
+[STEP 1.4 Convert model data using FFT](https://github.com/jzanetti/var_blending/wiki/STEP-1.4-convert-model-data-using-FFT)
