@@ -32,5 +32,5 @@
 
 * [STEP 1.5 Calculate model errors](https://github.com/jzanetti/var_blending/wiki/STEP-1.5-calculate-model-errors)
 
-
+[STEP 2 Running 3DVar blending](https://github.com/jzanetti/var_blending/wiki/STEP-2-run-3DVar-blending)
 
