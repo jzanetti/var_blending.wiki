@@ -126,3 +126,4 @@ After the above steps, we store the model error matrix in `inv_fft_err`:
     inv_fft_err['lam'][fcst_length] = lam_err
     inv_fft_err['glb'][fcst_length] = glb_err
 ```
+The shapes of `lam_err` and `glb_err` are the same as the shape of gridded data, where x and y axes indicate the FFT wavenumber/frequencies from 2D FFT transform (e.g., if the grid data has the shape of `(50, 519, 423)`, the `lam_err` and `glb_err` have the shape of `(50, 519, 423)` as well)
