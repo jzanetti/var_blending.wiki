@@ -1,1 +1,8 @@
-STEP 2 run 3DVar blending
+We may start blending the global model (e.g., GFS) and LAM model (e.g., WRF) together by either using:
+* Using the model errors estimated from STEP 1
+* Using the user defined model errors
+
+However, we need to consider that
+> if the LAM forecasts has similar magnitude to the global forecasts (e.g., LAM already has strong large scale forcing), the use of blended analysis may lead to worse results (the noises introduced by the blending is larger than the errors inherent in the LAM forecasts)
+
+[STEP 2.1 Determine the model blending criteria](https://github.com/jzanetti/var_blending/wiki/STEP-2.1-determine-the-model-blending-criteria)
