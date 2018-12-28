@@ -62,4 +62,4 @@ which is a list
 
 The following figure shows the Welch power vertical profile (`power_spectrum_welch`):
 
-<img src="https://github.com/jzanetti/var_blending/blob/master/doc/welch_power_profile.png" alt="alt text" class="center" width="550" height="450">
+<img src="https://github.com/jzanetti/var_blending/blob/master/doc/welch_power_profile.png" alt="alt text" class="center" width="450" height="400">
