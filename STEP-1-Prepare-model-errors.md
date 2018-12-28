@@ -8,3 +8,5 @@
 [STEP 1.3 Extract the model data](https://github.com/jzanetti/var_blending/wiki/STEP-1.3-extract-the-model-data)
 
 [STEP 1.4 Convert model data using FFT](https://github.com/jzanetti/var_blending/wiki/STEP-1.4-convert-model-data-using-FFT)
+
+[STEP 1.5 Calculate model errors](https://github.com/jzanetti/var_blending/wiki/STEP-1.5-calculate-model-errors)
