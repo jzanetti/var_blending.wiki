@@ -55,9 +55,11 @@ power_spectrum_welch = fft_process.obtain_power_spectrum_using_welch(
     fcst_length, MODELTYPES,
     total_model_levels, max_wavenumber)
 ```
-power_spectrum_welch has the structure of: `model_type('lam/glb/lam') => forecast_lead_hour`, which is a list
+`power_spectrum_welch` has the structure of: `model_type('lam/glb/lam') => forecast_lead_hour`, 
+
+which is a list
 (e.g., power_spectrum_welch['lam'][12] = [1.1, 3.0, 7.5, 5.2, ..., 1.3])
 
-The following figure shows the Welch power vertical profile:
+The following figure shows the Welch power vertical profile (`power_spectrum_welch`):
 
-<img src="https://github.com/jzanetti/var_blending/blob/master/doc/welch_power_profile.png" alt="alt text" class="center" width="450" height="450">
+<img src="https://github.com/jzanetti/var_blending/blob/master/doc/welch_power_profile.png" alt="alt text" class="center" width="550" height="450">
