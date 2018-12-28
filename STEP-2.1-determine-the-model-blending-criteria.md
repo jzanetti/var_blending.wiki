@@ -1,0 +1,1 @@
+determine the model blending criteria
