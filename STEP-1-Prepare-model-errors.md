@@ -3,6 +3,17 @@
 
 [STEP 1.1 Download (or prepare) the model inputs](https://github.com/jzanetti/var_blending/wiki/STEP-1.1-Download-model-inputs)
 
+* 1.1.1 if download model inputs from AWS S3
+    * download global model forecasts
+    * download global model analysis
+    * download LAM forecasts
+    * data structure under the local working directory
+
+* 1.1.2 if copy model inputs from somewhere else
+
+* 1.1.3 check if all the required data are presented
+
+
 [STEP 1.2 Determine the model error estimation criteria](https://github.com/jzanetti/var_blending/wiki/STEP-1.2-determine-the-model-error-estimation-criteria)
 
 [STEP 1.3 Extract the model data](https://github.com/jzanetti/var_blending/wiki/STEP-1.3-extract-the-model-data)
