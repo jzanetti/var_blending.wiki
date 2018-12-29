@@ -32,5 +32,13 @@
 
 * [STEP 1.5 Calculate model errors](https://github.com/jzanetti/var_blending/wiki/STEP-1.5-calculate-model-errors)
 
+
 [STEP 2 Running 3DVar blending](https://github.com/jzanetti/var_blending/wiki/STEP-2-run-3DVar-blending)
 
+* [STEP 2.1 Determine the model blending criteria](https://github.com/jzanetti/var_blending/wiki/STEP-2.1-determine-the-model-blending-criteria)
+
+* [STEP 2.2 Load model data, the model errors and auxiliary files](https://github.com/jzanetti/var_blending/wiki/STEP-2.2-Load-model-data,-the-model-errors-and-auxiliary-files)
+
+* [STEP 2.3 Best Linear Unbiased Estimator](https://github.com/jzanetti/var_blending/wiki/STEP-2.3-Best-Linear-Unbiased-Estimator)
+
+* [STEP 2.4 Running analysis](https://github.com/jzanetti/var_blending/wiki/STEP-2.4-Running-analysis)
