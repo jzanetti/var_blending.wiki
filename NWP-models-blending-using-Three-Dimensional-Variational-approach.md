@@ -22,7 +22,7 @@
 
 [Step 1: preparing model errors](https://github.com/jzanetti/var_blending/wiki/Prepare-model-errors)
 
-* [STEP 1.1 Download (or prepare) the model inputs](https://github.com/jzanetti/var_blending/wiki/Download-model-inputs)
+* [STEP 1.1 Download (or prepare) the model inputs](https://github.com/jzanetti/var_blending/wiki/STEP-1.1-Download-model-inputs)
 
 * [STEP 1.2 Determine the model error estimation criteria](https://github.com/jzanetti/var_blending/wiki/STEP-1.2-determine-the-model-error-estimation-criteria)
 
