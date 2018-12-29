@@ -1,6 +1,7 @@
 
 ## STEP 1.1: Download (or prepare) the model inputs
-First we need to download (or copy over) the model inputs under certain formats in the working directory
+First we need to download (or copy over) the model inputs under certain formats in the working directory. Note that the global model data (fcst + analysis) must be processed with WPS so it has the consistent projection with the LAM model data
+
 ### 1.1.1 if download model inputs from AWS S3
 #### download global model forecasts
 global model forecasts are downloaded from `global_fcst_on_s3` in AWS S3, the filename must be in the format of `global_a[YYYMMDDHH]_v[YYYYMMDDHH].nc`, where `YYYYMMDDHH` represent either the analysis time or valid time. Making sure that the file structure in AWS S3 is similar as below:
