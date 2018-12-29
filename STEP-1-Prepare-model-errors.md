@@ -1,7 +1,7 @@
 # STEP 1: Preparing model errors used in the 3DVar cost function
 **VAR_BLENDING** is able to prepare the errors for both global and limited area models, and these errors are to be used in the cost function to determine the analyzed fields
 
-[STEP 1.1 Download (or prepare) the model inputs](https://github.com/jzanetti/var_blending/wiki/Download-model-inputs)
+[STEP 1.1 Download (or prepare) the model inputs](https://github.com/jzanetti/var_blending/wiki/STEP-1.1-Download-model-inputs)
 
 [STEP 1.2 Determine the model error estimation criteria](https://github.com/jzanetti/var_blending/wiki/STEP-1.2-determine-the-model-error-estimation-criteria)
 
