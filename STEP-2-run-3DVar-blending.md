@@ -8,3 +8,5 @@ However, we need to consider that
 [STEP 2.1 Determine the model blending criteria](https://github.com/jzanetti/var_blending/wiki/STEP-2.1-determine-the-model-blending-criteria)
 
 [STEP 2.2 Load model data, the model errors and auxiliary files](https://github.com/jzanetti/var_blending/wiki/STEP-2.2-Load-model-data,-the-model-errors-and-auxiliary-files)
+
+[STEP 2.3 Best Linear Unbiased Estimator](https://github.com/jzanetti/var_blending/wiki/STEP-2.3-Best-Linear-Unbiased-Estimator)
