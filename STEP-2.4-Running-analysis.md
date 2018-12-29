@@ -9,8 +9,8 @@ for lvl in range(0, int(args.total_model_levels)):
     (cur_glb_fft_coef, power_spectrum_glb, _, _) = fft_process.run_fft(cur_lvl_glb_data)
 ```
 The following figures show `cur_lvl_lam_data` and `cur_lvl_glb_data` at the level 0:
-<img src="https://github.com/jzanetti/var_blending/blob/master/doc/var_ana_lam.png" alt="alt text" class="center" width="450" height="350">
-<img src="https://github.com/jzanetti/var_blending/blob/master/doc/var_ana_glb.png" alt="alt text" class="center" width="450" height="350">
+<img src="https://github.com/jzanetti/var_blending/blob/master/doc/var_ana_lam.png" alt="alt text" class="center" width="350" height="300">
+<img src="https://github.com/jzanetti/var_blending/blob/master/doc/var_ana_glb.png" alt="alt text" class="center" width="350" height="300">
  
 ## STEP 2.4.2 running analysis:
 If all the criteria of blending (e.g., the power difference is big enough, and the background is not that wet) are met, we run the analysis as:
