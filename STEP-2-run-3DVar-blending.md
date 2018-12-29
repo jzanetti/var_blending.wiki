@@ -10,3 +10,5 @@ However, we need to consider that
 [STEP 2.2 Load model data, the model errors and auxiliary files](https://github.com/jzanetti/var_blending/wiki/STEP-2.2-Load-model-data,-the-model-errors-and-auxiliary-files)
 
 [STEP 2.3 Best Linear Unbiased Estimator](https://github.com/jzanetti/var_blending/wiki/STEP-2.3-Best-Linear-Unbiased-Estimator)
+
+[STEP 2.4 Running analysis](https://github.com/jzanetti/var_blending/wiki/STEP-2.4-Running-analysis)
